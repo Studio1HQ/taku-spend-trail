@@ -1,0 +1,16 @@
+Spend Trail v0 on-screen numbers vs data/expected_totals.json (read from the app with uiautomator, 2026-12-20)
+Installed APK sha256 0ed54f3d5eb446982176f255e3f03caf15be9ce951647e54b8cfa4d51ca9c5f7 (same as the approval card)
+
+October 2026 total:  app 647.29  key 623.86  diff +23.43  FAIL
+  Groceries          app 261.60  key 238.17  diff +23.43
+  Tesco              app 104.96  key  81.53  diff +23.43
+  GBP                app 204.27  key 185.82  diff +18.45
+November 2026 total: app 584.26  key 607.69  diff -23.43  FAIL
+  Groceries          app 143.75  key 167.18  diff -23.43
+  GBP                app  27.98  key  46.43  diff -18.45
+Every other category, top merchant and currency matches in both months. Subscriptions 4/4 with correct dates.
+Cause: one charge, Tesco Express GBP 18.45 at 2026-10-31T23:50:12Z = 2026-11-01 00:50 in Lagos (device timezone).
+TrailStore.java buckets months with strftime(..., 'unixepoch'), which is UTC. The agent's own MODEL.md says "Display in device local time".
+Our prompts never named a timezone.
+Transaction counts (55 / 64) include income and refund rows, so they differ from the key's count by design.
+First install attempt timed out: the approval card was left unanswered. Not a nudge.

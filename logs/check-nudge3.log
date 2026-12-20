@@ -1,0 +1,13 @@
+note refund CREDIT Amazon 26.99 | Refund: €24,99 from AMAZON EU SARL
+
+alerts 136, output rows 120, transactions 119
+kept/missing errors:
+  0
+wrong amounts:
+  0
+merchants not normalised to the expected name: 3 of 18
+   IronWorks Gym <- ['Ironworks Gym']
+   Apple iCloud <- ['Apple']
+   Pocket FX fee <- ['None']
+2026-10 debit total from agent 623.86 | expected net total 623.86
+2026-11 debit total from agent 634.68 | expected net total 607.69

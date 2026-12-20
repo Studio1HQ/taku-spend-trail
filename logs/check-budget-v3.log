@@ -1,0 +1,58 @@
+Spend Trail v3 budget checks, 2026-12-20. APK sha256 95c291cd050fee7cb7fb771c19f08a1b75d5e82b5279ad3948b0b170281b404d
+(the number field itself drops letters, minus signs and commas: abc -> empty, -5 -> 5, 1,000 -> 1000)
+tapped SAVE
+try [0] db=[] dialogStillOpen=1
+tapped SAVE
+try [0.00] db=[] dialogStillOpen=1
+tapped SAVE
+try [12.345] db=[] dialogStillOpen=1
+tapped SAVE
+try [] db=[] dialogStillOpen=1
+tapped SAVE
+== 650 Nov, expect 42.31 left 93%
+(539, 494) 'November 2026' text1 
+(539, 893) '64 transactions  ·  refunds deducted  ·  income excluded'  
+(539, 1092) 'Monthly budget'  
+(539, 1294) 'Used $607.69 of $650.00'  
+(539, 1372) '$42.31 LEFT'  
+(539, 1511) '93% of budget'  
+(247, 1633) 'Change budget'  
+db=65000
+tapped November 2026
+tapped October 2026
+== 650 Oct, expect 26.14 left 96%
+(539, 494) 'October 2026' text1 
+(539, 893) '53 transactions  ·  refunds deducted  ·  income excluded'  
+(539, 1092) 'Monthly budget'  
+(539, 1294) 'Used $623.86 of $650.00'  
+(539, 1372) '$26.14 LEFT'  
+(539, 1511) '96% of budget'  
+(247, 1633) 'Change budget'  
+tapped Change budget
+tapped SAVE
+== changed to 600.50, Oct, expect over by 23.36
+(539, 494) 'October 2026' text1 
+(539, 893) '53 transactions  ·  refunds deducted  ·  income excluded'  
+(539, 1092) 'Monthly budget'  
+(539, 1294) 'Used $623.86 of $600.50'  
+(539, 1372) 'OVER BY $23.36'  
+(539, 1511) '100%+ of budget'  
+(247, 1633) 'Change budget'  
+db=60050
+== after restart, Nov, expect over by 7.19
+(539, 494) 'November 2026' text1 
+(539, 893) '64 transactions  ·  refunds deducted  ·  income excluded'  
+(539, 1092) 'Monthly budget'  
+(539, 1294) 'Used $607.69 of $600.50'  
+(539, 1372) 'OVER BY $7.19'  
+(539, 1511) '100%+ of budget'  
+(247, 1633) 'Change budget'  
+tapped Clear
+tapped CLEAR
+== cleared
+(539, 494) 'November 2026' text1 
+(539, 893) '64 transactions  ·  refunds deducted  ·  income excluded'  
+(539, 1092) 'Monthly budget'  
+(539, 1294) 'No budget set yet.'  
+(214, 1485) 'Set budget'  
+db=[]

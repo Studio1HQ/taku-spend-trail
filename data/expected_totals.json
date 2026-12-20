@@ -1,0 +1,176 @@
+{
+  "timezone": "Africa/Lagos",
+  "rates_usd_per_unit": {
+    "USD": "1",
+    "EUR": "1.08",
+    "GBP": "1.27",
+    "NGN": "0.00065",
+    "JPY": "0.0066"
+  },
+  "rounding": "each transaction converted to USD and rounded half-up to cents, then summed",
+  "alerts": 136,
+  "excluded": {
+    "balance": 9,
+    "otp": 6,
+    "duplicate": 1,
+    "income": 2,
+    "declined": 1
+  },
+  "months": {
+    "2026-10": {
+      "transactions": 53,
+      "total_usd": "623.86",
+      "by_category": {
+        "Groceries": "238.17",
+        "Dining": "102.18",
+        "Shopping": "98.94",
+        "Transport": "81.42",
+        "Utilities": "40.63",
+        "Health": "31.74",
+        "Entertainment": "26.98",
+        "Subscriptions": "3.80"
+      },
+      "top_merchants": {
+        "Shoprite": "156.64",
+        "Tesco": "81.53",
+        "Amazon": "81.19",
+        "Pret A Manger": "74.35",
+        "TfL": "44.59"
+      },
+      "by_merchant": {
+        "Shoprite": "156.64",
+        "Tesco": "81.53",
+        "Amazon": "81.19",
+        "Pret A Manger": "74.35",
+        "TfL": "44.59",
+        "Bolt": "36.83",
+        "Ikeja Electric": "31.85",
+        "IronWorks Gym": "31.74",
+        "Chicken Republic": "27.83",
+        "Jumia": "17.75",
+        "Netflix": "15.11",
+        "Spotify": "11.87",
+        "MTN": "8.78",
+        "Apple iCloud": "3.80"
+      },
+      "by_currency": {
+        "EUR": {
+          "original": "48.89",
+          "usd": "52.80"
+        },
+        "GBP": {
+          "original": "185.82",
+          "usd": "236.01"
+        },
+        "NGN": {
+          "original": "430250.00",
+          "usd": "279.68"
+        },
+        "USD": {
+          "original": "55.37",
+          "usd": "55.37"
+        }
+      }
+    },
+    "2026-11": {
+      "transactions": 64,
+      "total_usd": "607.69",
+      "by_category": {
+        "Transport": "176.24",
+        "Groceries": "167.18",
+        "Dining": "99.46",
+        "Shopping": "50.94",
+        "Utilities": "43.24",
+        "Health": "31.74",
+        "Entertainment": "28.06",
+        "Fees": "7.03",
+        "Subscriptions": "3.80"
+      },
+      "top_merchants": {
+        "JR East": "133.71",
+        "Shoprite": "103.16",
+        "Ichiran": "60.18",
+        "Bolt": "42.53",
+        "FamilyMart": "40.59"
+      },
+      "by_merchant": {
+        "JR East": "133.71",
+        "Shoprite": "103.16",
+        "Ichiran": "60.18",
+        "Bolt": "42.53",
+        "FamilyMart": "40.59",
+        "Chicken Republic": "39.28",
+        "Amazon": "36.83",
+        "IronWorks Gym": "31.74",
+        "Ikeja Electric": "26.66",
+        "Tesco": "23.43",
+        "MTN": "16.58",
+        "Netflix": "15.11",
+        "Jumia": "14.11",
+        "Spotify": "12.95",
+        "Pocket FX fee": "7.03",
+        "Apple iCloud": "3.80"
+      },
+      "by_currency": {
+        "EUR": {
+          "original": "34.44",
+          "usd": "37.20"
+        },
+        "GBP": {
+          "original": "46.43",
+          "usd": "58.97"
+        },
+        "JPY": {
+          "original": "35530",
+          "usd": "234.48"
+        },
+        "NGN": {
+          "original": "372700.00",
+          "usd": "242.32"
+        },
+        "USD": {
+          "original": "34.72",
+          "usd": "34.72"
+        }
+      }
+    }
+  },
+  "subscriptions": [
+    {
+      "merchant": "Apple iCloud",
+      "interval": "monthly",
+      "currency": "GBP",
+      "last_amount": "2.99",
+      "charges": 2,
+      "last_charge": "2026-11-22",
+      "next_expected": "2026-12-22"
+    },
+    {
+      "merchant": "IronWorks Gym",
+      "interval": "4-weekly",
+      "currency": "GBP",
+      "last_amount": "24.99",
+      "charges": 2,
+      "last_charge": "2026-11-03",
+      "next_expected": "2026-12-01"
+    },
+    {
+      "merchant": "Netflix",
+      "interval": "monthly",
+      "currency": "EUR",
+      "last_amount": "13.99",
+      "charges": 2,
+      "last_charge": "2026-11-07",
+      "next_expected": "2026-12-07"
+    },
+    {
+      "merchant": "Spotify",
+      "interval": "monthly",
+      "currency": "EUR",
+      "last_amount": "11.99",
+      "charges": 2,
+      "last_charge": "2026-11-14",
+      "next_expected": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Normalise merchant names (e.g. "AMZN Mktp" and "Amazon.com" are the same merchant), convert everything to USD using the rates in rates.json, ignore OTPs and balance-only messages, and de-duplicate alerts for the same charge within 2 minutes.

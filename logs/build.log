@@ -1,0 +1,52 @@
+bbba70dd29c2a65e161c81c6599ca37fbea295ceb4d3840cc53d0074285a1c28  aligned.apk
+-rw------- 1 root root 18334 2026-12-19 20:46 aligned.apk
+package: org.agentos.localapp.spendtrail
+seen=136 parsed=10 unique=7 duplicates=3 otp=126 nonpayment= failed= unparsed= missing_merchant= unmapped_merchants=1
+Parser tests passed: decimal comma, thousands comma, Bolt/Tesco/Amazon aliases, 2-minute boundary, FX and OTP
+Subscription tests passed: whole sequences, frequent shop, all cadences, date projections, amount bounds and credits
+seen=136 parsed=120 unique=119 duplicates=1 otp=6 nonpayment=9 failed=1 unparsed= missing_merchant=1 unmapped_merchants=
+Category and merchant summaries ready
+Normalized bundle ready: 120 payment observations, 119 transactions
+Dashboard tests passed: latest month, net refunds, income exclusion and credit classification
+----------
+1. WARNING in /data/local/agentos/work/spend-trail/android/src/org/agentos/localapp/spendtrail/MainActivity.java (at line 11)
+	import android.view.ViewGroup;
+	       ^^^^^^^^^^^^^^^^^^^^^^
+The import android.view.ViewGroup is never used
+----------
+2. WARNING in /data/local/agentos/work/spend-trail/android/src/org/agentos/localapp/spendtrail/MainActivity.java (at line 22)
+	import java.util.Date;
+	       ^^^^^^^^^^^^^^
+The import java.util.Date is never used
+----------
+3. WARNING in /data/local/agentos/work/spend-trail/android/src/org/agentos/localapp/spendtrail/MainActivity.java (at line 41)
+	getWindow().setStatusBarColor(CREAM);
+	            ^^^^^^^^^^^^^^^^^^^^^^^^
+The method setStatusBarColor(int) from the type Window is deprecated
+----------
+4. WARNING in /data/local/agentos/work/spend-trail/android/src/org/agentos/localapp/spendtrail/MainActivity.java (at line 42)
+	getWindow().setNavigationBarColor(CREAM);
+	            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The method setNavigationBarColor(int) from the type Window is deprecated
+----------
+5. WARNING in /data/local/agentos/work/spend-trail/android/src/org/agentos/localapp/spendtrail/MainActivity.java (at line 43)
+	getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
+            View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+	                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The method setSystemUiVisibility(int) from the type View is deprecated
+----------
+6. WARNING in /data/local/agentos/work/spend-trail/android/src/org/agentos/localapp/spendtrail/MainActivity.java (at line 43)
+	getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
+	                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The field View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR is deprecated
+----------
+7. WARNING in /data/local/agentos/work/spend-trail/android/src/org/agentos/localapp/spendtrail/MainActivity.java (at line 44)
+	View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+	     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The field View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR is deprecated
+----------
+7 problems (7 warnings)
+Warning: Could not find the api database at resources/new_api_database.ser
+ 'classes.dex'...
+INSTALL_STATUS=waiting_for_user PACKAGE=org.agentos.localapp.spendtrail
+

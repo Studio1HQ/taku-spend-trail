@@ -1,0 +1,1 @@
+Group transactions by category and by merchant. Flag a merchant as a subscription if it charges a similar amount (+/-10%) at a regular interval (weekly, 4-weekly, monthly, yearly) at least twice.

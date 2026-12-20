@@ -1,0 +1,30 @@
+# Spend Trail: data model (review before UI)
+
+`transactions` stores one parsed payment. `observations` records the SMS or notification
+that produced it. A transaction can have multiple observations if the same payment is
+reported twice. All records live in a private on-device SQLite database.
+
+| Field | Meaning |
+| --- | --- |
+| `transactions.id` | Random local UUID; never an account or message ID. |
+| `amount_minor`, `currency` | Positive integer smallest currency unit and ISO 4217 code; e.g. USD 12.34 is 1234 + USD. Currency-specific precision is checked by the parser. |
+| `direction` | DEBIT, CREDIT, or UNKNOWN (requires review). |
+| `merchant` | Parsed merchant name, nullable when the alert omits it. |
+| `occurred_at_ms`, `time_basis` | Unix milliseconds UTC; ALERT when explicit in message, RECEIVED otherwise. Display in device local time. |
+| `review_state` | AUTO or NEEDS_REVIEW for ambiguity; never silently invent missing data. |
+| `reference_digest` | Optional keyed digest of an issuer-qualified payment reference; links duplicate SMS and notification alerts without storing the reference itself. |
+| `created_at_ms` | Local insertion time in Unix milliseconds UTC. |
+| `observations.source_type`, `source_label` | SMS sender or notification package/label, so the source is auditable. |
+| `observations.observed_at_ms` | SMS receipt or notification posting time. |
+| `observations.fingerprint` | 32-byte keyed digest of canonical alert identity for exact replay deduplication. Secret key stays in app-private storage; raw alert is not persisted. |
+| `observations.parse_confidence` | Integer 0-100, used to require review below an agreed threshold. |
+
+Ingestion accepts only an unambiguous amount and currency. It strips notification/SMS
+text from memory after parsing and stores neither message bodies nor account numbers.
+Reject OTPs, balances without a payment, and ambiguous amounts; never guess a
+merchant or timestamp. An alert without an explicit payment timestamp uses receipt
+time and `time_basis=RECEIVED`. Cross-channel duplicates are linked only with a
+reliable payment reference; otherwise they are flagged for review, not silently merged.
+Capture requires explicit user-granted Android notification access and (for SMS)
+platform-approved SMS access. No network permission or outbound SDK is intended.
+

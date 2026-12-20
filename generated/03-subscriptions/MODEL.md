@@ -1,0 +1,46 @@
+# Spend Trail: data model (review before UI)
+
+`transactions` stores one parsed payment. `observations` records the SMS or notification
+that produced it. A transaction can have multiple observations if the same payment is
+reported twice. All records live in a private on-device SQLite database.
+
+| Field | Meaning |
+| --- | --- |
+| `transactions.id` | Random local UUID; never an account or message ID. |
+| `amount_minor`, `currency` | Positive integer smallest currency unit and ISO 4217 code; e.g. USD 12.34 is 1234 + USD. Currency-specific precision is checked by the parser. |
+| `usd_minor`, `usd_rate` | Rounded USD cents and the exact fixed USD-per-unit rate used, while retaining the original amount and currency. |
+| `direction` | DEBIT, CREDIT, or UNKNOWN (requires review). |
+| `merchant` | Parsed merchant name, nullable when the alert omits it. |
+| `occurred_at_ms`, `time_basis` | Unix milliseconds UTC; ALERT when explicit in message, RECEIVED otherwise. Display in device local time. |
+| `review_state` | AUTO or NEEDS_REVIEW for ambiguity; never silently invent missing data. |
+| `reference_digest` | Optional keyed digest of an issuer-qualified payment reference; links duplicate SMS and notification alerts without storing the reference itself. |
+| `created_at_ms` | Local insertion time in Unix milliseconds UTC. |
+| `observations.source_type`, `source_label` | SMS sender or notification package/label, so the source is auditable. |
+| `observations.observed_at_ms` | SMS receipt or notification posting time. |
+| `observations.fingerprint` | 32-byte keyed digest of canonical alert identity for exact replay deduplication. Secret key stays in app-private storage; raw alert is not persisted. |
+| `observations.parse_confidence` | Integer 0-100, used to require review below an agreed threshold. |
+
+Ingestion accepts only an unambiguous amount and currency. A comma followed by
+three digits separates thousands; a final comma followed by one or two digits is
+a decimal separator (so EUR 13,99 is 1,399 euro cents). The observed merchant
+aliases in `merchant-aliases.tsv` map branch and store-specific labels to short
+brand names. Unmapped labels cause the bundled build to fail for review.
+
+The parser strips notification/SMS
+text from memory after parsing and stores neither message bodies nor account numbers.
+Reject OTPs, balances without a payment, and ambiguous amounts; never guess a
+merchant or timestamp. An alert without an explicit payment timestamp uses receipt
+time and `time_basis=RECEIVED`. Matching charges with the same normalized merchant,
+original amount, currency and direction within two minutes share a transaction;
+ambiguous matches remain separate for review. The app imports bundled alerts on
+first launch; it needs no SMS, notification or network permission.
+
+`merchant-categories.tsv` assigns each known merchant a category; ambiguous
+Acme Studios is `Other`, and a payment with no merchant is `Uncategorized`.
+`analysis.json` groups the 119 unique transactions by both category and
+merchant. Debit and credit USD cents are separate to avoid overstating spend.
+Its subscription flags are pattern-based candidates, not proof of a contract:
+two or more debit charges within 10% of each other qualify at a weekly
+(7 +/- 1 day), four-weekly (28 +/- 1 day), monthly (next calendar month,
+day-of-month +/- 2 or both month-end), or yearly (anniversary +/- 3 days)
+interval. Monthly wins a 28-day tie when the dates align by calendar month.

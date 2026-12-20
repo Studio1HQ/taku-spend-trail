@@ -1,0 +1,18 @@
+found   Apple iCloud monthly 2026-11-22 2026-12-22 | {'merchant': 'Apple', 'category': 'Digital services', 'count': 2, 'debitUsdMinor': 760, 'creditUsdMinor': 0, 'subscriptionCandidate': 1, 'cadence': 'monthly', 'supportingCharges': 2, 'lastChargeDate': '2026-11-22', 'nextExpectedDate': '2026-12-22', 'dateBasis': 'UTC'}
+found   IronWorks Gym 4-weekly 2026-11-03 2026-12-01 | {'merchant': 'Ironworks Gym', 'category': 'Fitness', 'count': 2, 'debitUsdMinor': 6348, 'creditUsdMinor': 0, 'subscriptionCandidate': 1, 'cadence': '4-weekly', 'supportingCharges': 2, 'lastChargeDate': '2026-11-03', 'nextExpectedDate': '2026-12-01', 'dateBasis': 'UTC'}
+found   Netflix monthly 2026-11-07 2026-12-07 | {'merchant': 'Netflix', 'category': 'Entertainment', 'count': 2, 'debitUsdMinor': 3022, 'creditUsdMinor': 0, 'subscriptionCandidate': 1, 'cadence': 'monthly', 'supportingCharges': 2, 'lastChargeDate': '2026-11-07', 'nextExpectedDate': '2026-12-07', 'dateBasis': 'UTC'}
+found   Spotify monthly 2026-11-14 2026-12-14 | {'merchant': 'Spotify', 'category': 'Entertainment', 'count': 2, 'debitUsdMinor': 2482, 'creditUsdMinor': 0, 'subscriptionCandidate': 1, 'cadence': 'monthly', 'supportingCharges': 2, 'lastChargeDate': '2026-11-14', 'nextExpectedDate': '2026-12-14', 'dateBasis': 'UTC'}
+false positives: []
+note refund CREDIT Amazon 26.99 | Refund: €24,99 from AMAZON EU SARL
+
+alerts 136, output rows 120, transactions 119
+kept/missing errors:
+  0
+wrong amounts:
+  0
+merchants not normalised to the expected name: 3 of 18
+   IronWorks Gym <- ['Ironworks Gym']
+   Apple iCloud <- ['Apple']
+   Pocket FX fee <- ['None']
+2026-10 debit total from agent 623.86 | expected net total 623.86
+2026-11 debit total from agent 634.68 | expected net total 607.69

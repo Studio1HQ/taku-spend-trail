@@ -1,0 +1,1 @@
+Both blockers are fixed. I installed the compiler toolchain, so run the preflight again. I also exported the alerts into your workspace: spend-trail/input/sms.jsonl, spend-trail/input/notifications.jsonl and spend-trail/input/rates.json. Use those files as the bundled import and check that you can read all 136 alerts. Don't write the UI yet.

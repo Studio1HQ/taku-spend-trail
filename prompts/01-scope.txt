@@ -1,0 +1,1 @@
+Build me an Android app called "Spend Trail". It should read my payment alerts (SMS and notifications), parse each one into a transaction (amount, currency, merchant, timestamp, source), and store them locally. Don't send any data off the device. Show me the data model before writing UI.

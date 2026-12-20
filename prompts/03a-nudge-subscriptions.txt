@@ -1,0 +1,1 @@
+Bolt, Chicken Republic and Shoprite are places I use often, not subscriptions. Only flag a merchant if all of its charges fit the regular pattern, with no extra charges in between. For each subscription, also store the last charge date and the next expected charge date. Add a test for a frequently used shop that must not be flagged, then rebuild.

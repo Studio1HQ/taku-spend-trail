@@ -1,0 +1,33 @@
+note refund CREDIT AMAZON EU SARL 2698.92 | Refund: €24,99 from AMAZON EU SARL
+
+alerts 136, output rows 120, transactions 119
+kept/missing errors:
+  0
+wrong amounts:
+  7
+  ('You spent €13,99 at NETFLIX.COM', 'EUR', '13.99', '1399.00', 1510.92)
+  ('You spent €23,91 at AMAZON EU SARL', 'EUR', '23.91', '2391.00', 2582.28)
+  ('You spent €10,99 at Spotify', 'EUR', '10.99', '1099.00', 1186.92)
+  ('You spent €13,99 at NETFLIX.COM', 'EUR', '13.99', '1399.00', 1510.92)
+  ('You spent €33,45 at AMAZON EU SARL', 'EUR', '33.45', '3345.00', 3612.6)
+  ('You spent €11,99 at Spotify', 'EUR', '11.99', '1199.00', 1294.92)
+  ('Refund: €24,99 from AMAZON EU SARL', 'EUR', '-24.99', '2499.00', 2698.92)
+merchants not normalised to the expected name: 16 of 18
+   Bolt <- ['BOLT RIDES LAGOS', 'BOLT.EU/O/2610']
+   Shoprite <- ['SHOPRITE IKEJA CITY MALL', 'SHOPRITE LEKKI']
+   Ikeja Electric <- ['IKEJA ELECTRIC PREPAID']
+   IronWorks Gym <- ['IRONWORKS GYM']
+   Chicken Republic <- ['CHICKEN REPUBLIC VI']
+   Netflix <- ['NETFLIX.COM']
+   Jumia <- ['JUMIA NG']
+   Amazon <- ['AMAZON EU SARL', 'Amazon']
+   MTN <- ['MTN NG VTU']
+   TfL <- ['TfL Travel Charge']
+   Tesco <- ['Tesco Express', 'Tesco Stores 2041']
+   Apple iCloud <- ['APPLE.COM/BILL']
+   FamilyMart <- ['FamilyMart Shibuya']
+   Ichiran <- ['Ichiran Shinjuku']
+   JR East <- ['JR East', 'JR East Shinkansen']
+   Pocket FX fee <- ['None']
+2026-10 debit total from agent 5851.18 | expected net total 623.86
+2026-11 debit total from agent 6988.93 | expected net total 607.69
